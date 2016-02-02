@@ -54,7 +54,7 @@ Steps to adding a new provider:
 3. Add a file named `index.html.markdown` in `terraform/website/source/docs/providers/myprovider`. This is the page that will document your provider. It's easiest just to copy one from another provider and make the needed id/content changes.
 4. In the `terraform/website/source/assets/stylesheets/_docs.scss` file, add a layout for your provider such as `body.layout-myprovider` to the list. Make sure that whatever comes after the dash matches the `layout:` declaration in the top of the index.html.markdown page you just created.
 5. Create a ruby template file in `website/source/layouts` such as `terraform/website/source/layouts/myprovider.erb`. Copy another provider's template file and just make the needed changes.
-6. Add an entry to the list of providers to `terraform/website/source/layouts/docs.erb` which points to your provider index page from step 3.
+6. Add an entry to the list of providers in `terraform/website/source/layouts/docs.erb` which points to your provider index page from step 3.
 
 ### Adding a New Resource to a Provider   
 `TODO`
