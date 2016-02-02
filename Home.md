@@ -4,7 +4,6 @@ Getting started with developing for Terraform:
 1. Get Terraform source
 1. Add OPI remote
 
-
 ## Installing Go
 
 Install the Golang toolkit using Homebrew (Ensure you have at minimum Go 1.5.1)
@@ -41,3 +40,21 @@ $ git remote add opi git@github.com:objectpartners/terraform.git
 ## Building/Testing Terraform
 
 The Terraform maintainers have added extensive documenting regarding contributions to Terraform and how to develop it: https://github.com/hashicorp/terraform/blob/master/CONTRIBUTING.md
+
+## Adding New Features to the Terraform Website
+Once you're done adding or modifying features of Terraform, you'll want to add those changes to their website which is housed in this same repository. The easiest way to go about this is to copy pieces from similar providers/resources and only make the changes you need to. More information can be found in [the website subproject](https://github.com/hashicorp/terraform/tree/master/website#terraform-website).
+
+> **NOTE** As noted in their readme, the website uses the Middleman project which is very easy to run locally. You will need Ruby installed to run it - which already should be on your Mac unless you are pre-yosemite (I think). The system Ruby will likely cause a ton of headaches while trying to get this set up...do not mess with it. Just use a package manager such as RVM to install a newer version. The blog post that convinced me of this is [here](https://robots.thoughtbot.com/psa-do-not-use-system-ruby)
+
+### Adding a New Provider
+Steps to adding a new provider:   
+
+1. Add a directory for your provider in `terraform/website/source/docs/providers`.
+2. Add a directory named `r` under the directory for step 1. This is where the pages for the resources are housed. For example, for a provider named `MyProvider` you should have `terraform/website/source/docs/providers/myprovider/r` at this point.
+3. Add a file named `index.html.markdown` in `terraform/website/source/docs/providers/myprovider`. This is the page that will document your provider. It's easiest just to copy one from another provider and make the needed id/content changes.
+4. In the `terraform/website/source/assets/stylesheets/_docs.scss` file, add a layout for your provider such as `body.layout-myprovider` to the list. Make sure that whatever comes after the dash matches the `layout:` declaration in the top of the index.html.markdown page you just created.
+5. Create a ruby template file in `website/source/layouts` such as `terraform/website/source/layouts/myprovider.erb`. Copy another provider's template file and just make the needed changes.
+6. Add an entry to the list of providers to `terraform/website/source/layouts/docs.erb` which points to your provider index page from step 3.
+
+### Adding a New Resource to a Provider   
+`TODO`
